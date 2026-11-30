@@ -51,8 +51,8 @@ jobs:
           if ($revision -ne 'abaf9c523780a608bd46686fd5e53740a07077f8') { throw 'Unexpected Flutter revision' }
           "$env:RUNNER_TEMP/flutter-arm64/bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - name: Prepare verified native sources before isolated build hooks
-        run: python .github/scripts/prepare-native-deps.py
-      - run: flutter pub get
+        run: python .github/scripts/retry_network.py python .github/scripts/prepare-native-deps.py
+      - run: python .github/scripts/retry_network.py flutter pub get
       - if: matrix.arch == 'x64'
         run: flutter analyze --no-pub
       - name: Build JavaScript engine for native runtime tests
@@ -81,8 +81,10 @@ jobs:
       - if: matrix.arch == 'x64'
         run: python .github/scripts/github_asset.test.py
       - if: matrix.arch == 'x64'
+        run: python .github/scripts/retry_network.test.py
+      - if: matrix.arch == 'x64'
         run: python .github/scripts/verify-architecture.test.py
-      - run: flutter build windows --release --no-pub --dart-define=OPLAYER_UPDATE_CHANNEL=${{ env.OPLAYER_UPDATE_CHANNEL }}
+      - run: python .github/scripts/retry_network.py flutter build windows --release --no-pub --dart-define=OPLAYER_UPDATE_CHANNEL=${{ env.OPLAYER_UPDATE_CHANNEL }}
       - name: Verify native subtitles and common frame pipeline
         if: matrix.arch == 'x64'
         env:
@@ -141,12 +143,12 @@ jobs:
           cache: true
       - name: Install Android SDK components
         # The runner image does not guarantee Android command-line tools on PATH.
-        run: sdkmanager 'platforms;android-36' 'platforms;android-37.0' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+        run: python .github/scripts/retry_network.py sdkmanager 'platforms;android-36' 'platforms;android-37.0' 'build-tools;36.0.0' 'ndk;28.2.13676358'
       - name: Prepare pinned Gradle distribution
-        run: python3 .github/scripts/prepare-gradle.py
+        run: python .github/scripts/retry_network.py python3 .github/scripts/prepare-gradle.py
       - name: Prepare verified native sources before isolated build hooks
-        run: python .github/scripts/prepare-native-deps.py
-      - run: flutter pub get
+        run: python .github/scripts/retry_network.py python .github/scripts/prepare-native-deps.py
+      - run: python .github/scripts/retry_network.py flutter pub get
       - name: Restore release signing key
         if: github.event_name != 'pull_request'
         env:
@@ -178,7 +180,7 @@ jobs:
           PY
       - name: Build signed release APKs
         if: github.event_name != 'pull_request'
-        run: flutter build apk --release --flavor "${{ matrix.flavor }}" --split-per-abi --no-pub --dart-define=OPLAYER_UPDATE_CHANNEL=${{ env.OPLAYER_UPDATE_CHANNEL }}
+        run: python .github/scripts/retry_network.py flutter build apk --release --flavor "${{ matrix.flavor }}" --split-per-abi --no-pub --dart-define=OPLAYER_UPDATE_CHANNEL=${{ env.OPLAYER_UPDATE_CHANNEL }}
       - name: Verify APK signatures
         if: github.event_name != 'pull_request'
         run: |
@@ -187,7 +189,7 @@ jobs:
           done
       - name: Build pull request without signing secrets
         if: github.event_name == 'pull_request'
-        run: flutter build apk --debug --flavor "${{ matrix.flavor }}" --no-pub --dart-define=OPLAYER_UPDATE_CHANNEL=${{ env.OPLAYER_UPDATE_CHANNEL }}
+        run: python .github/scripts/retry_network.py flutter build apk --debug --flavor "${{ matrix.flavor }}" --no-pub --dart-define=OPLAYER_UPDATE_CHANNEL=${{ env.OPLAYER_UPDATE_CHANNEL }}
       - name: Package signed APKs
         if: github.event_name != 'pull_request'
         run: python3 .github/scripts/package-release.py "${{ matrix.flavor }}"
@@ -241,9 +243,9 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/flutter-arm64" rev-parse HEAD)" = abaf9c523780a608bd46686fd5e53740a07077f8
           echo "$RUNNER_TEMP/flutter-arm64/bin" >> "$GITHUB_PATH"
       - name: Prepare verified native sources before isolated build hooks
-        run: python .github/scripts/prepare-native-deps.py
-      - run: flutter pub get
-      - run: flutter build linux --target-platform linux-${{ matrix.arch }} --release --no-pub --dart-define=OPLAYER_UPDATE_CHANNEL=${{ env.OPLAYER_UPDATE_CHANNEL }}
+        run: python .github/scripts/retry_network.py python .github/scripts/prepare-native-deps.py
+      - run: python .github/scripts/retry_network.py flutter pub get
+      - run: python .github/scripts/retry_network.py flutter build linux --target-platform linux-${{ matrix.arch }} --release --no-pub --dart-define=OPLAYER_UPDATE_CHANNEL=${{ env.OPLAYER_UPDATE_CHANNEL }}
       - name: Verify extension runtime and compatibility on Linux
         run: |
           cmake -S packages/quickjs_engine/native -B build/plugin-runtime -DCMAKE_BUILD_TYPE=Release
@@ -279,11 +281,11 @@ jobs:
           cache: true
       - run: flutter config --no-enable-swift-package-manager
       - name: Prepare verified native sources before isolated build hooks
-        run: python .github/scripts/prepare-native-deps.py
-      - run: flutter pub get
+        run: python .github/scripts/retry_network.py python .github/scripts/prepare-native-deps.py
+      - run: python .github/scripts/retry_network.py flutter pub get
       - name: Prepare verified macOS media frameworks
-        run: python3 .github/scripts/prepare-macos-mpv.py
-      - run: flutter build macos --release --no-pub --dart-define=OPLAYER_UPDATE_CHANNEL=${{ env.OPLAYER_UPDATE_CHANNEL }}
+        run: python .github/scripts/retry_network.py python3 .github/scripts/prepare-macos-mpv.py
+      - run: python .github/scripts/retry_network.py flutter build macos --release --no-pub --dart-define=OPLAYER_UPDATE_CHANNEL=${{ env.OPLAYER_UPDATE_CHANNEL }}
       - name: Verify extension runtime and compatibility on macOS
         run: |
           cmake -S packages/quickjs_engine/native -B build/plugin-runtime -DCMAKE_BUILD_TYPE=Release
