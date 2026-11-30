@@ -109,9 +109,12 @@ void main() {
     expect(desktops.assetFor('windows-x64'), isNull);
   });
 
-  test('build defaults to nightly but update selection defaults to stable and preserves user choice', () async {
+  test('build respects its declared channel; update selection defaults to stable and preserves user choice', () async {
     final updater = AppUpdater();
-    expect(updater.installedChannel, UpdateChannel.nightly);
+    expect(
+      updater.installedChannel.name,
+      const String.fromEnvironment('OPLAYER_UPDATE_CHANNEL', defaultValue: 'nightly'),
+    );
     final configured = AppUpdater(installedVersion: '0.1.7-nightly.1');
     await configured.init();
     expect(configured.installedChannel, UpdateChannel.nightly);

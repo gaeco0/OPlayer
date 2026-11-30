@@ -15,11 +15,11 @@ nPlayer의 UI/UX를 기준으로, 로컬·네트워크·클라우드 재생과 �
 - 확장앱 공통 설정·인증 SDK와 HTML·XML·JSON 파서(API 3)를 제공합니다. 같은 SDK로 새 공급자를 추가할 때 앱을 다시 빌드할 필요가 없습니다.
 - v0.1.5는 확장앱을 플레이어·브라우저·리소스 세 유형으로 분류하고 유형별 기능을 검사합니다. 같은 API 4 규약의 새 자막 공급자·영상 색상 필터·사이트·스토리지는 앱 업데이트 없이 JS와 저장소 JSON만으로 배포합니다.
 - 공식 저장소에서 **disable-devtool 차단** 브라우저 확장앱을 선택 설치할 수 있습니다. 1.1.0부터 모든 웹사이트와 교차 도메인 iframe에 적용되며 켠 뒤 새로고침합니다. 콘솔 억제 설정·변형 대응 제한은 [확장앱 안내](plugins/README.md#disable-devtool-차단)를 참고하세요. 앱 v0.1.6부터 전체 사이트 권한을 지원하며 이후에는 확장앱만 업데이트합니다.
-- Windows `Alt+Enter` 전체화면과 온라인 자막 검색·적용을 지원합니다. [변경 내역](CHANGELOG.md)과 [v0.1.7 정식 배포 파일](https://github.com/gaeco0/OPlayer/releases/tag/v0.1.7)을 참고하세요. API 4를 지원하지 않는 v0.1.4 앱은 한 번 업데이트해야 합니다.
+- Windows `Alt+Enter` 전체화면과 온라인 자막 검색·적용을 지원합니다. [변경 내역](CHANGELOG.md)과 [v0.1.9 정식 배포 파일](https://github.com/gaeco0/OPlayer/releases/tag/v0.1.9)을 참고하세요. API 4를 지원하지 않는 v0.1.4 앱은 한 번 업데이트해야 합니다.
 
-- 현재 공개 베타: [0.1.8-beta.2](https://github.com/gaeco0/OPlayer/releases/tag/v0.1.8-beta.2). 최근 재생 다중 선택을 포함한다. 앱의 업데이트 채널을 **beta**로 선택하면 확인할 수 있다. 정식 Latest·업데이트 확인 기본값은 stable v0.1.7로 유지한다.
+- 이전 공개 베타: [0.1.8-beta.2](https://github.com/gaeco0/OPlayer/releases/tag/v0.1.8-beta.2). 최근 재생 다중 선택을 포함합니다. 최신 정식 배포와 GitHub Latest는 v0.1.9입니다.
 - 플랫폼별 실기기 검증을 모두 마친 베타는 아니다. 전체 플랫폼 빌드·자동 검증은 유지하며, 다양한 기기의 성능·호환성 문제는 사용자 제보를 모아 재현 후 수정한다. 설정 → **진단 정보 보내기**로 GitHub Issues에 신고할 수 있다.
-- 현재 nightly: [0.1.9-nightly.20261126.2](https://github.com/gaeco0/OPlayer/releases/tag/v0.1.9-nightly.20261126.2). Windows mpv 다운로드 404로 게시되지 않은 `.1`을 수정한 빌드입니다. Google 기본 인증정보 제거·WebDAV·NAS 동기화·길게 누르기 선택모드를 포함합니다. Android 빌드 번호는 `+5`이며 stable v0.1.7 Latest는 유지합니다.
+- 최근 nightly: [0.1.9-nightly.20261126.2](https://github.com/gaeco0/OPlayer/releases/tag/v0.1.9-nightly.20261126.2). 해당 기능과 Windows mpv 다운로드 수정을 정식 v0.1.9에 포함했습니다. 정식 빌드는 stable 채널과 Android 빌드 번호 `+6`으로 다시 빌드합니다.
 
 ## 파일·재생목록 관리 (v0.1.7)
 
@@ -169,9 +169,9 @@ flutter run -d windows   # 또는 macos / android / ios
 
 ## GitHub Actions 빌드와 릴리스
 
-- 현재 정식 버전: [v0.1.7](https://github.com/gaeco0/OPlayer/releases/tag/v0.1.7). [0.1.6 → 0.1.7 전체 릴리즈노트](CHANGELOG.md#017)에 자동 업데이트·ARM64 배포, 파일·재생목록 관리, 다운로드 파일명·덮어쓰기·HLS 이어받기, 재생 동기화·Drive 업로드, OS 볼륨·리소스 검색, 자막·이어보기·폴더블 회전 수정과 진단 접수를 정리했다. 기존 v0.1.6 이하 앱에는 자동 업데이트가 없어 한 번 직접 설치해야 한다. 설치 후 업데이트 확인 기본 채널은 stable이며 사용자가 저장한 채널 선택은 유지한다. 신규 설치의 자동 설치 확장앱은 0개이고 기존 확장앱 업데이트는 확장앱 화면에서 별도로 진행한다.
+- 현재 정식 버전: [v0.1.9](https://github.com/gaeco0/OPlayer/releases/tag/v0.1.9). [0.1.9 릴리즈노트](CHANGELOG.md#019)에 확장앱 기반 화질·프레임 처리, 브라우저·다운로드 보완, 다중 선택·폴더 재생목록, 제공자 선택 동기화·WebDAV와 Google 기본 인증정보 제거를 정리했습니다. 기존 v0.1.6 이하 앱에는 자동 업데이트가 없어 한 번 직접 설치해야 합니다. 업데이트 확인 기본 채널은 stable이며 사용자가 저장한 채널 선택은 유지합니다. 신규 설치 시 확장앱은 자동 설치하지 않으며 확장앱 업데이트는 확장앱 화면에서 별도로 진행합니다.
 - 일반 빌드의 기본 채널은 **nightly**이며 보통 **nightly → beta → stable** 순서로 배포한다. 예: `0.1.7-nightly.20261023.1+2` → `0.1.7-beta.1+2` → `0.1.7+2`. nightly·beta는 GitHub 사전 릴리스이고 stable만 Latest로 등록한다. beta에는 같은 기본 버전의 공개 nightly가 필요하며, 명시적인 정식 배포 지시에는 공개 nightly 또는 beta에서 stable로 승격할 수 있다. 승격은 사용자 지시 후 버전·릴리즈노트·태그를 준비하고 전체 플랫폼을 다시 빌드하며 자동 승격하지 않는다.
-- 각 단계의 태그는 `v0.1.7-nightly.20261023.1`, `v0.1.7-beta.1`, `v0.1.7` 형태다. Actions는 태그에서 채널을 확인하고 모든 플랫폼에 `--dart-define=OPLAYER_UPDATE_CHANNEL=채널`을 넣는다. 별도 지정 없이 로컬에서 빌드하면 nightly 채널이다. 내부 빌드 번호 `+2`와 기존 서명 키는 유지한다.
+- 각 단계의 태그는 `v0.1.7-nightly.20261023.1`, `v0.1.7-beta.1`, `v0.1.7` 형태다. Actions는 태그에서 채널을 확인하고 모든 플랫폼에 `--dart-define=OPLAYER_UPDATE_CHANNEL=채널`을 넣는다. 별도 지정 없이 로컬에서 빌드하면 nightly 채널이다. Android 빌드 번호는 배포 시 증가시키며 기존 서명 키는 유지한다.
 - 브랜치 push·PR·버전 번호 변경만으로는 빌드하지 않는다. 사용자가 배포를 지시할 때만 해당 커밋에 `v0.1.1` 같은 버전 태그를 만들고 push한다. `v*` 태그 push를 받으면 Windows x64/ARM64, Android(mobile), Android TV(tv), Linux x64/ARM64, macOS ARM64를 7개 작업으로 빌드한다. Android·TV는 같은 배포 키로 각각 서명하며 Windows에서 정적 분석·Dart 테스트·브라우저 JavaScript 테스트도 실행한다.
 - 전체 플랫폼 빌드와 검증이 모두 성공하면 push된 태그에 GitHub Release와 배포 파일을 등록한다. 태그와 `pubspec.yaml` 버전이 다르면 게시를 거부한다. Actions는 태그를 생성하거나 이동하지 않는다. 기존 버전 교체도 사용자 지시가 있을 때만 해당 태그를 대상 커밋으로 갱신·push하며, 이 경우 같은 이름의 배포 파일을 교체한다.
 - v0.1.1 이후 릴리스부터는 태그를 만들기 전에 `CHANGELOG.md`에 `## [버전]` 제목으로 추가 기능·수정 사항·알려진 제한을 정리한다. Actions는 해당 버전의 내용을 릴리스 본문 맨 위에 게시하며, 노트가 누락되면 게시를 거부한다. 일반 코드 push에서는 빌드하지 않는다.
