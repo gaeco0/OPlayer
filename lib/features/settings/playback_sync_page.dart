@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/playback_sync.dart';
 import '../../core/plugins/plugin_store.dart';
 import 'plugin_settings_dialog.dart';
+import 'cloud_settings.dart';
 import 'plugins_page.dart';
 import '../../core/resource_locks.dart';
 import '../../core/resume_store.dart';
@@ -96,7 +97,15 @@ class _PlaybackSyncPageState extends State<PlaybackSyncPage> {
               title: Text(sync.email ?? '동기화 계정 연결'),
               subtitle: Text(sync.connected ? '계정 연결됨' : '연결하면 기존 기록과 앱 저장소의 기록을 병합합니다'),
               trailing: sync.connected ? null : const Icon(Icons.login),
-              onTap: !blocked && !sync.connected && sync.available ? () => _run(sync.connect) : null,
+              onTap: !blocked && !sync.connected && sync.available
+                  ? () => _run(() async {
+                      final plugin = PluginStore.instance.require(sync.providerId!);
+                      if (plugin.settings.isNotEmpty && !cloudPluginConfigured(plugin)) {
+                        if (!await showPluginSettingsDialog(context, plugin)) return;
+                      }
+                      await sync.connect();
+                    })
+                  : null,
             ),
             SwitchListTile(
               title: const Text('자동 동기화'),

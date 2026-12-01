@@ -87,6 +87,17 @@ Future<CloudAccount> connectCloudAccount(
       : null;
   final tokens = await client?.authorize();
   final credentials = client == null ? await PluginStore.instance.credentials(definition.id) : null;
+  if (credentials != null) {
+    for (final field in definition.settings) {
+      if (field['required'] != true || !((field['platforms'] as List?)?.contains(Platform.operatingSystem) ?? true)) {
+        continue;
+      }
+      final value = credentials[field['key']] ?? field['default'];
+      if (value == null || value is String && value.trim().isEmpty) {
+        throw FormatException('선택한 확장앱 설정에서 ${field['label']} 값을 입력해 주세요.');
+      }
+    }
+  }
   if (definition.authType == 's3') S3Credentials(credentials!);
   if (definition.authType == 'bearer' && '${credentials?['accessToken'] ?? ''}'.isEmpty) {
     throw StateError('확장앱 설정에 개인 액세스 토큰을 입력해 주세요');

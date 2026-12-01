@@ -550,8 +550,8 @@
         "syncStorage",
         "webdavSync"
       ],
-      "version": "1.0.0",
-      "sha256": "7157a13e35b3991c0c53ad751e034582fe0a116b1b1cd8a34e28816755299b14"
+      "version": "1.0.1",
+      "sha256": "548bec3c2a6b62e9776c037c9d8742ec6add038629675c2611790cf7ccb6564e"
     }
   ]
 }

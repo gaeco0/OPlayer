@@ -13,6 +13,8 @@ Google 계정이나 공통 인증키 없이 동기화 확장앱을 선택한다.
 
 ## WebDAV·NAS·개인 서버
 
+탐색에 등록한 WebDAV 서버와 아래의 **기기별 폴더·리소스 연결**은 동기화 저장소 설정과 별개다. 같은 서버를 사용하더라도 **선택한 확장앱 설정**에 동기화 폴더 URL과 계정을 입력해야 한다. 기기별 연결 이름은 영상 파일 경로를 서로 매칭하는 데 사용한다.
+
 `WebDAV 동기화`를 설치한 뒤 NAS·Nextcloud·ownCloud 등의 **이미 만든 전용 폴더 HTTPS URL**과 사용자 이름·비밀번호(앱 비밀번호)를 입력한다. Basic 인증 및 폴더 목록 조회(PROPFIND)·읽기(GET)·쓰기(PUT)가 필요하다. 별도 Google 등록·OAuth 심사는 필요하지 않다. 다른 기기에도 정확히 같은 폴더 URL을 지정한다.
 
 예: `https://nas.example/remote.php/dav/files/user/OPlayerSync/`.

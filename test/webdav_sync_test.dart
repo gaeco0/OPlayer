@@ -17,6 +17,41 @@ import 'package:oplayer/sources/server_store.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('missing WebDAV settings are explained before any request', () async {
+    final plugin = OPlugin.parse(await File('plugins/sync.webdav.js').readAsString());
+    for (final method in ['accountName', 'syncAccount', 'syncList']) {
+      await expectLater(
+        callPlugin(plugin, method, {}, request: (_, _) async => fail('Unconfigured extension made a request')),
+        throwsA(isA<StateError>().having((e) => e.message, 'settings guidance', contains('동기화 폴더 HTTPS URL'))),
+      );
+    }
+    await expectLater(
+      callPlugin(plugin, 'syncList', {}, config: {'endpoint': 'https://nas.example/sync'}),
+      throwsA(isA<StateError>().having((e) => e.message, 'username guidance', contains('사용자 이름'))),
+    );
+  });
+  test('connection validates required settings before saving an account or contacting a server', () async {
+    SharedPreferences.setMockInitialValues({});
+    FlutterSecureStorage.setMockInitialValues({});
+    await AppSettings.instance.init();
+    final store = PluginStore.instance;
+    await store.init();
+    await store.load(await File('plugins/sync.webdav.js').readAsString());
+    for (final values in [
+      <String, dynamic>{},
+      {'endpoint': 'https://nas.example/sync'},
+      {'endpoint': 'https://nas.example/sync', 'username': 'user'},
+    ]) {
+      await store.setCredentials('sync.webdav', values);
+      await expectLater(
+        http.runWithClient(
+          () => connectCloudAccount(CloudProvider.plugin, pluginId: 'sync.webdav', saveAccount: false),
+          () => MockClient((_) async => fail('Unconfigured connection made a request')),
+        ),
+        throwsA(isA<FormatException>().having((e) => e.message, 'settings guidance', contains('선택한 확장앱 설정'))),
+      );
+    }
+  });
   test('WebDAV connects without Google, lists only sync files and shares JSON across connections', () async {
     SharedPreferences.setMockInitialValues({});
     FlutterSecureStorage.setMockInitialValues({});
